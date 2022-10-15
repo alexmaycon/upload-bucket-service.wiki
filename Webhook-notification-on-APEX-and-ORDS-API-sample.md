@@ -81,7 +81,11 @@ service.oci.bucket=teste
 service.folders[0].directory=C:/temp
 ```
 
-Result:
+Result using `application/json`:
+
+![image](https://user-images.githubusercontent.com/5413997/196007116-559ae1f7-cc6d-4b70-95c2-c1415ad8487f.png)
+
+Result using `application/xml`:
 
 ![](https://lh3.googleusercontent.com/IvcLAqzl1w-fpoArGtB7py88hzGIffVcYm64iDDn37pATQUN0nz70sCbxkbo89AYJbpT4Gxjw3toe7uv2_Oll7H68h_nsIjnLoMwq2Sgmr_b5gxb2GI-z-PdhxUhUyhcAI2vMHnG_Eo6sD5P_PgOjFlvXfoj1XiiUrFI8efFd7QLeinwU_rVCBsZGqJOFRFfzxxcWX6cmCd2JS65oSZiFQme_K3YeuW8dPpc_bi5bMbN_r6qBw04DMsy6n_HaBCrhRe73vwHuwqBv1jZc-Mbjblghpzj5AaBrT6lxm0r6NzuCWm7gMo8MHVPzfU4cS6Zw8SRJtYPLV4v6feBsPOmmSCZ1kh_n2WEeHF7hOj3oHFsTDkN_h1ulhWJxhFtNzeq32lzsot3j8uK4BrUtG9HvcAHSMVim-H255d6NIpBya19dRiwkVaipq6t6L_SyzUJuOTVKHiCF1br0vVyOEPL67G96nJCej0FekMk3g11e92RtDNQdJk3cIg1Ba0QaXf4taWdlC2-iCW_C5Q4kh-R9w9zTt0wQCDWhfcCyEYa_EreK32f3GDg6Fxg86V1dSbQPp5NkNP_TFMjX8UOiPjzWRobBVKmTIQSQyVQmqhp-GCm6xUWsO9kU942gf3wtbqyujlBqQHjawiZyFGzr4axFJvfl0LHjSBQBLGvNACg3EHYqADPWZSfg7fIvTVQUUl4zaIcJ8-Sig4H7--qjGXjFs-zdhEpj3KlGIyk6pfr6VazUeQzSqJ9FfZmFdjZmTUMjWbK6fCokJ9S0-fKHdJ-AaO3UDRaa7g61VcIK_BVV9_07ln1z8Ca7zDWEAIl4oH29w2NAo_rhb-6Ra_yquePWCrsoChqnC1Fpm__bV5JdoP14uQNOGtZ6O369XIDF-K2yk8PJOfnbeFDLCJ9K3xxkwpCsmiUsTenxSRc4Q=w1358-h266-no?authuser=0)
 
@@ -92,6 +96,8 @@ Result:
 You can create a report in Oracle APEX with the following SQL query:
 
 ![](https://lh3.googleusercontent.com/57-giNEubGtjrwapF-R0HiaeVpfQy8hSDR0-NDkrTeimD_9bxW-EtUhM9-PcG4bK682Wxj_irit26CZY3P2EnhhGvuWPpnnBZNIi2ba8f5Z9W33zatwTpMgDJMuZ6AH4_OdwJ_XASLpb-PpfYan1Qv25qi4HzuZ_n7QYo8PdN2AQgSK5M-0Rx3qcGAtDMqZs6pVCvzOYlxAuGnvofaGHoccxQxAGm9fZQ3vyyaDEryrnR9cpKwgU7fsfgpYhxDaY2H5QKAtLoaeyQBqKsmQJZdcNeeTn9OROF2X7d5tMLDG6zRnfkv75cs2Ldvce2R6rAD9fDK-HCGfxNmUSr5knKGhyLCIN3ReF6DfUnCjeTztA_NePIbXpK_Vixop0KjF6sf8_Ry8mwfgZRSjCSThVEJTnF1lGL64PkOVq5PbqMhqRHI-0_v4mCw0lAhhPSAvm2i51D-RrPlnW-sDR8PwGXo45c3rjmqe2EM9HGjMQ9F4ecOgYb9cqqHZHE0FKwwfelvRSnkoYp_P9lCBJRdEmxSt6pak0lkmAs3DlqWZX6FFgDxrql6LcgTavUin9asEldRFNjGiP3o0597TJ_q4dxWIcJDnVOG7qZ-wklDVTMIMAeBO0mzA_C22nfFiuLFnI_5Oh45y4kx-SOD74509wTh0gNbUeT2w4a9ui0MtIP3P4TtJnm6bt5y31F6qy8N7po6WD6r6sLMLaG0KFUFpp44TbcB_yBcju0ufbHbyBrqe6YySXMpdoBg_3KQ3wYPRO2y9IzpEBU8qcYN7BmOxVrGcjPT1TMCKOQiBgNV8Mzxf5Xlh2jV4fh_40wIcTlE0R4ZNxH5_IF7BtMjMevgACcMsXGbQac20-V-WY0Pxlq4VSYQsb7MSTZqUvWHveKBriJH8k_9sxeGO7FOH0vKDacVOtweHtykCg3jClqw=w1120-h48-no?authuser=0)
+
+Json:
 
 ```sql
   SELECT js.job_name,
@@ -120,6 +126,20 @@ GROUP BY js.job_name,
          TO_TIMESTAMP_TZ (js.end_time, 'RRRR-MM-DD"T"HH24:MI:SSTZHTZM') AT TIME ZONE '-03:00'
 ORDER BY TO_TIMESTAMP_TZ (js.created_time, 'RRRR-MM-DD"T"HH24:MI:SSTZHTZM') AT TIME ZONE '-03:00'
 ```
+
+XML:
+
+```sql
+WITH DATA AS (SELECT OCI_BUCKET_HOOK.*, XMLTYPE (OCI_BUCKET_HOOK.body) XML_BODY FROM OCI_BUCKET_HOOK)
+SELECT EXTRACTVALUE (DATA.XML_BODY, '/hook/jobName') job_name,
+       EXTRACTVALUE (DATA.XML_BODY, '/hook/jobStatus') job_status,
+       EXTRACTVALUE (DATA.XML_BODY, '/hook/details') details,
+       EXTRACTVALUE (DATA.XML_BODY, '/hook/createdTime') created_time,
+       EXTRACTVALUE (DATA.XML_BODY, '/hook/endTime') end_time
+  FROM DATA;
+```
+
+Oracle Apex report:
 
 [](https://lh3.googleusercontent.com/pw/AL9nZEXP_6rushIpN5h3a1TgfnPcznjwItmGneLt7kdjaij01nTeWLu7WJg0fI-yJLuEz-Nl3SBFolOjAyD26NcdRgw6unN8HQQ6JSemT9Vr1Pj_Y8WPm1XMb0PgE54cvyFOTzGB_JAMGw8o7MpQaukMpOEo=w1358-h266-no?authuser=0)
 
